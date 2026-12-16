@@ -1,0 +1,16 @@
+{
+  "name": "novelcritic-skill",
+  "version": "0.1.0",
+  "description": "Evidence-based fiction review skill with fixed scoring, calibration and history tools.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "validate": "node scripts/validate-skill.mjs",
+    "check": "npm run validate && npm test"
+  }
+}

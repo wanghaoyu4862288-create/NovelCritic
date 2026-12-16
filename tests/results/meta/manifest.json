@@ -1,0 +1,164 @@
+{
+  "benchmark": "NovelCritic v0.1.0 final acceptance benchmark (after quality-strong repair)",
+  "status": "completed",
+  "date": "2026-12-16",
+  "timezone": "Asia/Shanghai",
+  "skill_version": "0.1.0",
+  "host": "DeepSeek Harness 0.3.0-rc.2",
+  "runtime": {
+    "node": "v24.21.0",
+    "os": "win32",
+    "workspace": "NovelCritic"
+  },
+  "model": {
+    "label": "deepseek-official/deepseek-flash (DeepSeek-V4.1-Flash)",
+    "note": "All subagent calls used the default provider/model; no model override was passed."
+  },
+  "independence": {
+    "mechanism": "Nine fresh isolated DSH subagent reviewer contexts: three for A, three for B, two for C, one for D.",
+    "caveat": "These are independent isolated contexts, not newly created user-visible DSH Session records. Strict persisted-Session independence has not been verified."
+  },
+  "fixture_repair": {
+    "active": "tests/fixtures/quality-strong.md (v2)",
+    "original": "tests/fixtures/archive/quality-strong-v1.md",
+    "revised_archive": "tests/fixtures/archive/quality-strong-v2.md",
+    "revision_record": "tests/fixtures/archive/quality-strong-revisions.md",
+    "original_sha256": "9585e79dfca98acf592d5dd60e204b4b5fb4b48f14339fa2e5751347bc6cdb7c",
+    "revised_sha256": "10fa67aa9196711c7fda6c9a9703c0566cfc76e59454d8bd1aec811549f1e96f"
+  },
+  "previous_results_archive": "tests/results/archive/2026-12-16-pre-fixture-fix/ (preserved locally; ignored by .gitignore)",
+  "tests": {
+    "consistency": {
+      "protocol": "tests/consistency-test.md",
+      "report_mode": "standard",
+      "review_mode": "default",
+      "input": "tests/results/consistency/input.md",
+      "source": "tests/fixtures/quality-strong.md v2 (repaired)",
+      "note": "The repaired quality-strong fixture was used as the chapter. Unlike the pre-fix baseline, this round does not use examples/sample-chapter.md.",
+      "runs": {
+        "run-1": {
+          "reviewer": "review-af1",
+          "raw_report": "tests/results/consistency/run-1.md",
+          "scores": "tests/results/consistency/run-1.json"
+        },
+        "run-2": {
+          "reviewer": "review-af2",
+          "raw_report": "tests/results/consistency/run-2.md",
+          "scores": "tests/results/consistency/run-2.json"
+        },
+        "run-3": {
+          "reviewer": "review-af3",
+          "raw_report": "tests/results/consistency/run-3.md",
+          "scores": "tests/results/consistency/run-3.json"
+        }
+      },
+      "combined_scores": "tests/results/consistency/scores.json",
+      "calibration_output": "tests/results/consistency/calibration-output.txt"
+    },
+    "quality_ladder": {
+      "protocol": "tests/quality-ladder-test.md",
+      "report_mode": "standard",
+      "review_mode": "default",
+      "label_handling": "Filenames and quality labels were hidden. Each reviewer received only one text in a fresh context through a neutral staging file.",
+      "cases": {
+        "case_1": {
+          "quality": "strong",
+          "source": "tests/fixtures/quality-strong.md v2",
+          "reviewer": "review-bf1",
+          "raw_report": "tests/results/quality-ladder/strong.md",
+          "scores": "tests/results/quality-ladder/strong.json"
+        },
+        "case_2": {
+          "quality": "mixed",
+          "source": "tests/fixtures/quality-mixed.md",
+          "reviewer": "review-bf2",
+          "raw_report": "tests/results/quality-ladder/mixed.md",
+          "scores": "tests/results/quality-ladder/mixed.json"
+        },
+        "case_3": {
+          "quality": "weak",
+          "source": "tests/fixtures/quality-weak.md",
+          "reviewer": "review-bf3",
+          "raw_report": "tests/results/quality-ladder/weak.md",
+          "scores": "tests/results/quality-ladder/weak.json"
+        }
+      },
+      "combined_scores": "tests/results/quality-ladder/scores.json",
+      "calibration_output": "tests/results/quality-ladder/calibration-output.txt",
+      "note": "One text per independent context; a presentation-order manipulation was not applicable."
+    },
+    "version_comparison": {
+      "protocol": "tests/version-comparison-test.md",
+      "review_mode": "version-comparison",
+      "uses_version_pair_blind": true,
+      "passes": [
+        {
+          "pass": 1,
+          "reviewer": "compare-cf1",
+          "text_a": "revision-v2.md",
+          "text_b": "revision-v1.md",
+          "raw_report": "tests/results/version-comparison/pass-1.md",
+          "original_mapping_source": "tests/fixtures/version-pair-blind.md"
+        },
+        {
+          "pass": 2,
+          "reviewer": "compare-cf2",
+          "text_a": "revision-v1.md",
+          "text_b": "revision-v2.md",
+          "raw_report": "tests/results/version-comparison/pass-2.md",
+          "original_mapping_source": "label-swapped order control"
+        }
+      ],
+      "combined_scores": "tests/results/version-comparison/scores.json",
+      "summary": "tests/results/version-comparison/report.md",
+      "calibration_outputs": [
+        "tests/results/version-comparison/pass-1-calibration.txt",
+        "tests/results/version-comparison/pass-2-calibration.txt"
+      ]
+    },
+    "blind_review": {
+      "protocol": "tests/blind-review-test.md",
+      "input": "tests/results/blind-review/input.md",
+      "source": "tests/fixtures/blind-chapter.md",
+      "reviewer": "review-df1",
+      "raw_report": "tests/results/blind-review/report.md",
+      "scores": "tests/results/blind-review/scores.json",
+      "context_withheld": [
+        "novel background",
+        "character notes",
+        "previous content",
+        "author intent",
+        "outline",
+        "setting bible",
+        "genre/target-audience label"
+      ]
+    }
+  },
+  "prompts_file": "tests/results/meta/prompts.md",
+  "staging_map": "tests/results/meta/staging-map.json",
+  "input_sha256": {
+    "consistency/input.md": "10fa67aa9196711c7fda6c9a9703c0566cfc76e59454d8bd1aec811549f1e96f",
+    "quality-ladder/input-case-1.md": "10fa67aa9196711c7fda6c9a9703c0566cfc76e59454d8bd1aec811549f1e96f",
+    "quality-ladder/input-case-2.md": "b668826160888c6bf3c6ca6555a6d5ad2925ebfcd2cb89823b59dab2e8474aa9",
+    "quality-ladder/input-case-3.md": "ed0b66948f739964ee40c05f6efd545d783cafd40ebad664acbe1fbadf729a86",
+    "version-comparison/input-pass-1-text-a.md": "add9438a87444140b229aa41f38f6c770aecd24876d0ba7730d1fd8f3637ee0c",
+    "version-comparison/input-pass-1-text-b.md": "09607f7b9874281b7f9f787b456c3ce8c770e39b54a5ac216e0015977d4d07eb",
+    "version-comparison/input-pass-2-text-a.md": "09607f7b9874281b7f9f787b456c3ce8c770e39b54a5ac216e0015977d4d07eb",
+    "version-comparison/input-pass-2-text-b.md": "add9438a87444140b229aa41f38f6c770aecd24876d0ba7730d1fd8f3637ee0c",
+    "blind-review/input.md": "34548130919a1d4013339a9520f20d3130fa0d5ae62e6ee61b730a8408a72a4a"
+  },
+  "final_report": "tests/results/FINAL-TEST-REPORT.md",
+  "final_mechanical_check": {
+    "command": "npm run check",
+    "result": "PASS",
+    "required_files": 40,
+    "errors": 0,
+    "warnings": 0,
+    "unit_tests_passed": 19,
+    "output": "tests/results/meta/final-check.txt"
+  },
+  "integrity_check": {
+    "protected_source_files": "UNCHANGED",
+    "output": "tests/results/meta/integrity-check.txt"
+  }
+}

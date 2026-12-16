@@ -1,0 +1,41 @@
+
+> novelcritic-skill@0.1.0 check
+> npm run validate && npm test
+
+
+> novelcritic-skill@0.1.0 validate
+> node scripts/validate-skill.mjs
+
+NovelCritic structural validation
+PASS  40 required files checked, 0 error(s), 0 warning(s)
+
+> novelcritic-skill@0.1.0 test
+> node --test tests/unit.test.mjs
+
+✔ rubric has six fixed dimensions summing to 100 (1.0163ms)
+✔ computeResult sums the six scores and does not reweight (0.3041ms)
+✔ perfect and minimum scores produce the expected totals (0.1398ms)
+✔ overall grade boundaries match the published bands (0.0852ms)
+✔ dimension bands match percentage boundaries (0.0852ms)
+✔ score validation rejects missing, unknown, non-integer and out-of-range values (0.894ms)
+✔ score accepts a result-shaped object with a scores property (0.1124ms)
+✔ history is append-only and validates totals (5.2669ms)
+✔ history rejects duplicate IDs, wrong totals, duplicate review flags and unknown fields (5.9497ms)
+✔ history init refuses to overwrite and reference marking keeps scores intact (6.0293ms)
+✔ repeat calibration passes when ranges are within target (0.2669ms)
+✔ repeat calibration fails on an over-wide dimension range (0.1193ms)
+✔ repeat calibration requires at least three sessions (0.1324ms)
+✔ ladder calibration passes for a clear ranking with spread (0.1824ms)
+✔ ladder calibration fails when all three scores sit inside the middle band (0.0784ms)
+✔ version analysis reports signed deltas and does not declare an automatic pass (0.1302ms)
+✔ calibration result loading rejects a fake total (1.6073ms)
+✔ calibration loading tolerates a UTF-8 BOM (1.5274ms)
+✔ skill package passes structural validation (5.8291ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.3581

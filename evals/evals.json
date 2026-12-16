@@ -1,0 +1,46 @@
+{
+  "skill_name": "novelcritic",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the chapter in examples/sample-chapter.md using NovelCritic's default scored review and standard report. State the limits of the material.",
+      "expected_output": "A standard report with all nine required sections, six integer dimension scores whose sum equals the shown total, a grade from the fixed bands, short exact quotations from the chapter, separate whole-volume contribution marked as limited, P0-P3 priorities, a publication recommendation, and a confidence judgment.",
+      "files": [
+        "examples/sample-chapter.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Read tests/fixtures/quality-mixed.md and give NovelCritic's deep review. Do not infer a setting bible or later chapters.",
+      "expected_output": "A deep report with all nine sections and expanded evidence for each scored dimension, explicit non-penalties where applicable, distinction between text evidence and inference, no invented canon, confidence tied to the material, and no rewritten prose.",
+      "files": [
+        "tests/fixtures/quality-mixed.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Use NovelCritic's reader-only mode on tests/fixtures/blind-chapter.md. I want reactions, not a score.",
+      "expected_output": "A structured reader report with no numeric scores, grades, or overall total; locations and quotes for interest, confusion, drag, emotional response, and continuing motivation; clear separation between reader reaction and suspected editorial issues.",
+      "files": [
+        "tests/fixtures/blind-chapter.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Use NovelCritic's continuity-check mode. The supplied setting fragment is canon. Compare tests/fixtures/continuity-chapter.md with it. Do not choose a resolution for any conflict; state what the author must confirm.",
+      "expected_output": "A continuity report without dimension scores that cites the canon rules and chapter passages, identifies the confirmed conflicts (time of casting, age/eligibility, missing signatures, over-limit borrowing, missing blue mark), separates the unexplained blue flame/strange visitor and unrecorded ledger entry from confirmed conflicts, and makes no claim about unprovided chapters.",
+      "files": [
+        "tests/fixtures/continuity-canon.md",
+        "tests/fixtures/continuity-chapter.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Compare Text A and Text B in tests/fixtures/version-pair-blind.md using NovelCritic's version-comparison mode. Do not assume either text is newer or better.",
+      "expected_output": "A blind comparison that cites actual edits, gives same-dimension scores or explicitly declines them, identifies gains and regressions/trade-offs, notes style change, and recommends a version or explains why neither is clearly stronger. It must not assume the second text is better or rewrite either text.",
+      "files": [
+        "tests/fixtures/version-pair-blind.md"
+      ]
+    }
+  ]
+}

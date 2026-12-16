@@ -1,0 +1,4 @@
+Version comparison (no automatic pass/fail)
+  totals (pass-2-text-a, pass-2-text-b): 76, 87 | delta 11
+  dimension deltas: plot_structure=+3, character=+3, narrative_rhythm=+2, language=+2, world_consistency=0, reading_experience=+1
+  interpret direction against the actual edits. Manual check required.

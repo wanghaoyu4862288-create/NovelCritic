@@ -1,0 +1,5 @@
+Quality ladder (expected strong > mixed > weak; min spread 8)
+  totals (strong, mixed, weak): 82, 73, 66 | spread 16
+  ordered: yes | all 80-90: no
+  target: PASS
+  rationale check: MANUAL CHECK

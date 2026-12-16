@@ -1,0 +1,5 @@
+Repeat review (targets: total range <= 3, dimension range <= 2)
+  totals: 84, 86, 84 | range 2
+  dimension ranges: plot_structure=0, character=0, narrative_rhythm=1, language=1, world_consistency=0, reading_experience=1
+  numeric target: PASS
+  strengths/issues overlap: MANUAL CHECK

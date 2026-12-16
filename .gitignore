@@ -1,0 +1,10 @@
+node_modules/
+tests/results/archive/
+tests/results/.staging/
+.dsh/
+novelcritic-reviews/
+.env
+.env.*
+*.pem
+.DS_Store
+Thumbs.db

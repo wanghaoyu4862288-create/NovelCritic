@@ -1,0 +1,61 @@
+{
+  "test-a": [
+    {
+      "label": "run-1",
+      "reviewer": "review-af1",
+      "staging": "out-1550707f.md"
+    },
+    {
+      "label": "run-2",
+      "reviewer": "review-af2",
+      "staging": "out-2238fb29.md"
+    },
+    {
+      "label": "run-3",
+      "reviewer": "review-af3",
+      "staging": "out-c0a1ae91.md"
+    }
+  ],
+  "test-b": [
+    {
+      "case": "case-1",
+      "quality": "strong",
+      "reviewer": "review-bf1",
+      "staging": "out-35eb666e.md"
+    },
+    {
+      "case": "case-2",
+      "quality": "mixed",
+      "reviewer": "review-bf2",
+      "staging": "out-c3edccf3.md"
+    },
+    {
+      "case": "case-3",
+      "quality": "weak",
+      "reviewer": "review-bf3",
+      "staging": "out-ede2b8a3.md"
+    }
+  ],
+  "test-c": [
+    {
+      "pass": 1,
+      "reviewer": "compare-cf1",
+      "staging": "out-43ad038c.md",
+      "text_a": "revision-v2.md",
+      "text_b": "revision-v1.md"
+    },
+    {
+      "pass": 2,
+      "reviewer": "compare-cf2",
+      "staging": "out-85912520.md",
+      "text_a": "revision-v1.md",
+      "text_b": "revision-v2.md"
+    }
+  ],
+  "test-d": [
+    {
+      "reviewer": "review-df1",
+      "staging": "out-1450b690.md"
+    }
+  ]
+}

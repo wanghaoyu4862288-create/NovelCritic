@@ -1,0 +1,18 @@
+{
+  "SKILL.md": "7abd555378a9579402b88a9dd527c529dfdae6e67bf82c07649b52cff11da720",
+  "rubric.json": "44f815cfbb3c0cdcd572aa929542e149fb4f8b3e79ba2f4836675d7e08b70894",
+  "package.json": "d2fafffd8ba3d339b1d8685228398fc488463f2dfe1b02645517293fed282a9c",
+  "LICENSE": "3841c60090c524becb71a6f7ce21164c3f919aa68de657a0fa5d232ce42ab616",
+  "tests/consistency-test.md": "a467e5adfe83b99e7aa30d5a1f66d42356d43a8ac84a1a237432a293f65044b0",
+  "tests/quality-ladder-test.md": "ede7c86ea43facf7fd1fbcb89f89911d676e9521b0338cc0987e63a7ab967db4",
+  "tests/version-comparison-test.md": "957eaa2e6209d4072367c0f8985a2f5782f6b32525a27f04f08c37dd25b942b7",
+  "tests/blind-review-test.md": "fa19b78a32363b86842ed05cc558daf58ad0f1ba64e0c739aa126ded9a5cbd46",
+  "tests/fixtures/quality-strong.md": "10fa67aa9196711c7fda6c9a9703c0566cfc76e59454d8bd1aec811549f1e96f",
+  "tests/fixtures/quality-mixed.md": "b668826160888c6bf3c6ca6555a6d5ad2925ebfcd2cb89823b59dab2e8474aa9",
+  "tests/fixtures/quality-weak.md": "ed0b66948f739964ee40c05f6efd545d783cafd40ebad664acbe1fbadf729a86",
+  "tests/fixtures/revision-v1.md": "09607f7b9874281b7f9f787b456c3ce8c770e39b54a5ac216e0015977d4d07eb",
+  "tests/fixtures/revision-v2.md": "add9438a87444140b229aa41f38f6c770aecd24876d0ba7730d1fd8f3637ee0c",
+  "tests/fixtures/version-pair-blind.md": "d4a610b7237f06009f80193b22d950c2493c878de991cbe53ae9a71bcfa55d5f",
+  "tests/fixtures/blind-chapter.md": "34548130919a1d4013339a9520f20d3130fa0d5ae62e6ee61b730a8408a72a4a",
+  "tests/fixtures/archive/quality-strong-v1.md": "9585e79dfca98acf592d5dd60e204b4b5fb4b48f14339fa2e5751347bc6cdb7c"
+}
