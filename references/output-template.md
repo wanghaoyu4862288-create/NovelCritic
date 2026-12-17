@@ -6,8 +6,8 @@ Both modes report the same score for the same text and evidence. **Standard** is
 
 ## Rules that apply to every report
 
-- Show the six dimension scores, maxima, and bands. Show the arithmetic: `17 + 17 + 13 + 16 + 12 + 8 = 83`.
-- Use short, exact quotations. Never reconstruct a quotation from memory. A precise reference can replace a quotation when the point is about a pattern; quote at least one representative instance.
+- For a fully scored review, show the six dimension scores, maxima, and bands. Show the arithmetic: `17 + 17 + 13 + 16 + 12 + 8 = 83`.
+- Use short, exact quotations. Every quoted string must be a contiguous verbatim substring of the supplied text; paraphrases must not appear inside quotation marks. Before delivery, verify each quotation against the source, including pronouns, function words, numbers, and punctuation. If a quotation cannot be verified, replace it with an exact quotation or rewrite it as an unquoted paraphrase. A precise reference can replace a quotation when the point is about a pattern; quote at least one representative instance. Never reconstruct a quotation from memory.
 - A strength or issue must carry its evidence in the same item. Do not create a separate "quotes" appendix that the reader has to match back.
 - Separate "what the text does" from "what I would have done". Label preference as preference, not as an objective error.
 - Section 4 lists up to three successful choices, not necessarily three. Section 5 lists up to three issues ordered by impact, not necessarily three. If the evidence supports fewer, use fewer and do not apologise or pad.
@@ -15,6 +15,9 @@ Both modes report the same score for the same text and evidence. **Standard** is
 - Section 7 uses P0, P1, P2, and P3 according to impact, not ease of repair.
 - Section 8 uses one of the five recommendations and explains it. Section 9 explains confidence independently of the score.
 - If one or more dimensions cannot be judged from the material, write "材料不足，暂不评分" in that dimension, do not issue an overall total, and say so in section 2. Do not turn the sum of only some dimensions into a 100-point total. A final recommendation may be "暂无法判断".
+- For a declared unfinished chapter or fragment, do not issue an overall total. Score only dimensions the supplied material independently supports, and label each numeric score as provisional for the fragment (for example, `人物塑造 — 14/20（片段暂定）`). Mark unsupported dimensions "材料不足，暂不评分". Never deduct for events, relationships, character development, or rules the fragment has not yet reached, and do not invent scores to fill the six rows.
+- In section 1, state the reader assumption: serialized returning reader, first-time reader / standalone assessment, or unspecified. For later-volume chapters, assume a returning reader who has read earlier material unless the user requests a new-reader or standalone assessment; do not assume perfect recall, require the chapter to recap old setup, or deduct merely because prior chapters or setting material were not supplied.
+- For suspected coinages or typo-like wordings without a clear standard form, point to the specific collocation problem and mark it as "疑似搭配问题，请作者确认原词". Do not offer multiple semantically divergent replacements unless the context supports one. Clear errors can still receive ordinary copy-editing suggestions.
 - Do not include a polished replacement chapter. If the user explicitly asks for revision help after the review, label any illustration "可选示例，非必须修改", keep it brief, and do not claim to have edited any file.
 
 ## Standard report skeleton
@@ -32,6 +35,7 @@ Use this by default. It should be readable in one sitting and should not repeat 
 - 已提供设定集：是 / 否 / 部分
 - 已提供整卷大纲：是 / 否 / 部分
 - 类型与目标读者（如已知）：
+- 读者假设：追更读者 / 首次阅读者或独立阅读评估 / 未指定
 - 评审模式 / 报告模式：默认 / 标准
 
 ## 2. 综合评分
@@ -142,6 +146,7 @@ Use when the author explicitly asks for a deep review, when the work is being pr
 
 - 章节 / 范围：
 - 材料清单（前文、设定集、大纲、版本、类型/目标读者）：
+- 读者假设：追更读者 / 首次阅读者或独立阅读评估 / 未指定
 - 材料完整度与评价边界：
 - 评审模式 / 报告模式：默认 / 深度
 
@@ -260,7 +265,7 @@ Use when the author explicitly asks for a deep review, when the work is being pr
 
 ## History record JSON
 
-Use only when the user asks to save the review or a history file is already configured. Never overwrite an old record. Re-reviews point back to the previous review ID.
+Use only when the user asks to save the review or a history file is already configured; an ordinary review does not include a history JSON block by default. Never overwrite an old record. Re-reviews point back to the previous review ID. A review with any unscored dimension has no total and must not be written to formal history; never invent dimension scores to satisfy the schema.
 
 ```json
 {

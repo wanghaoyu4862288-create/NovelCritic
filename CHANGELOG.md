@@ -13,6 +13,28 @@ All notable changes to NovelCritic are documented here. The format follows the s
 - Provide optional adapters for running the live protocols automatically. The current scripts analyse results; they do not call a model.
 - Consider a documented migration format for future `scoring_method` changes.
 
+## [0.1.1] - 2026-12-17
+
+Patch release clarifying review scope, evidence discipline, and history-record handling after a quality audit of two trial reviews. The six dimension weights, scoring anchors, grade bands, total formula, and `scoring_method` remain unchanged. This patch adds no review mode or dependency.
+
+### Changed
+
+- Scope and context: unprovided prior chapters, canon, or setting material are scope and confidence limits, not defects. Later-volume chapters default to a returning reader who has read earlier material but not to perfect recall; reader-memory burden needs concrete textual evidence, and unverifiable prior setup is stated rather than deducted. Reports state the reader assumption.
+- Unfinished fragments: no overall total; only dimensions the supplied fragment independently supports receive provisional numeric scores; unsupported dimensions are marked "insufficient material"; no deduction for events, relationships, character development, or rules the fragment has not reached.
+- Quotation discipline: quoted text must be a contiguous verbatim substring of the supplied text; paraphrases stay unquoted; delivery checks cover pronouns, function words, numbers, and punctuation.
+- Priority calibration: local mechanical slips that do not impede understanding or cause misreading are normally P2; P1 is reserved for dense errors that create a material reading barrier or make key information ambiguous. Priority does not mechanically change a dimension score.
+- Suspected wordings: when the author's intended wording is unclear, mark the specific collocation problem for author confirmation instead of offering semantically divergent replacement candidates.
+- History JSON: only when the user asks to save or a history file is configured; unscored, no-total reviews are not saved as complete records and must not be padded with invented scores to satisfy the schema. The `SKILL.md` rule now matches `references/output-template.md` and `scripts/history.mjs`.
+- Version metadata: `package.json`, `rubric.json`, `SKILL.md`, the validator version check, and the corresponding test expectation now identify this patch as `0.1.1`. No scoring configuration was changed.
+
+### Verified
+
+- `npm run check`: 40 required files, 0 errors, 0 warnings; all 19 unit tests pass.
+
+### Not claimed
+
+- No new live calibration baseline was run. The v0.1.0 benchmark predates this review-guidance patch and was not re-run or rescored.
+
 ## [0.1.0] - 2026-12-16
 
 Initial functional release. This includes the core review workflow and the first four-test benchmark baseline; the benchmark report records its scope, results, and limitations.

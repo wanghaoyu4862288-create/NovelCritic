@@ -356,5 +356,5 @@ test('skill package passes structural validation', () => {
   const report = validateSkill(PACKAGE_ROOT);
   assert.deepEqual(report.errors, []);
   assert.equal(report.ok, true);
-  assert.equal(report.stats.version, '0.1.0');
+  assert.equal(report.stats.version, '0.1.1');
 });

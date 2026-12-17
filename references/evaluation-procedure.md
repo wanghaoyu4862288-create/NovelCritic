@@ -27,6 +27,10 @@ Inventory the material:
 
 Record the limits. "No canon was supplied; this review cannot verify world rules beyond internal consistency" is more useful than a guessed deduction.
 
+Record the reader assumption: serialized returning reader, first-time reader / standalone assessment, or unspecified. For later-volume chapters, assume the intended reader has read earlier material unless the user asks otherwise; do not assume perfect recall or require the chapter to repeat old setup. Unprovided prior chapters, canon, or setting material are scope and confidence limits, not defects. Evaluate reader-memory burden only when the supplied text gives concrete evidence for it; when prior setup cannot be verified, state the limitation rather than deducting points. Internal ambiguity, broken causality, or contradiction in the supplied text can still be evaluated normally.
+
+Record whether the submission is declared unfinished. For a declared unfinished chapter or fragment, do not issue an overall total. Score only dimensions the supplied material independently supports and label each numeric score as provisional for the fragment; mark unsupported dimensions "insufficient material". Never deduct for events, relationships, character development, or rules that the fragment has not yet reached, and do not invent scores to fill the six rows.
+
 ## 2. Establish the chapter's task
 
 Write a plain, non-evaluative summary:
@@ -229,14 +233,17 @@ State both what raises confidence and what would change the judgment. "More cont
 
 Run this checklist on the draft:
 
-- [ ] All nine sections are present in order (scored review).
+- [ ] All nine sections are present in order.
 - [ ] The six weights are unchanged (20/20/15/20/15/10).
-- [ ] The total is the exact sum of the six integer scores.
-- [ ] Each dimension has a score, band, and reason; no issue is invented to fill a slot.
+- [ ] When all six dimensions are scored, the total is the exact sum of the six integer scores. When any dimension is unscored, no overall total is issued.
+- [ ] Each scored dimension has a score, band, and reason; every unscored dimension is marked "insufficient material" with a reason. No issue is invented to fill a slot.
+- [ ] Every quoted string is a contiguous verbatim substring of the supplied text; pronouns, function words, numbers, and punctuation are unchanged, and paraphrases are unquoted. If a quotation cannot be verified, it has been corrected or rewritten as an explicit paraphrase.
 - [ ] Every significant praise and deduction has a short exact quotation or precise source.
 - [ ] No quotation is reconstructed, translated-and-quoted, or invented.
 - [ ] Preferences (P3) are separated from defects (P0/P1).
-- [ ] Missing context is disclosed; no missing chapter is treated as read.
+- [ ] Missing context is disclosed; the reviewer does not claim to have verified the contents of unavailable prior chapters. Later-volume chapters are still assessed from the stated returning-reader perspective unless the user requests otherwise.
+- [ ] Missing prior chapters, canon, or setting material is treated as a scope and confidence limit, not a deduction. The reader assumption is stated; later-volume readers are not assumed to remember every prior detail or require a recap of old setup. Reader-memory burden has concrete textual support, and unverifiable prior setup is marked as such.
+- [ ] A declared unfinished chapter or fragment has no overall total and no invented dimension scores; any numeric scores are labelled provisional for the fragment, and no deduction rests on events, relationships, character development, or rules the fragment has not yet reached.
 - [ ] Unexplained clues are flagged as open questions, not declared plot holes.
 - [ ] A logical inconsistency is not confused with a character's intentional lie, mistake, or secrecy.
 - [ ] Chapter score and volume contribution are separate; no volume-importance adjustment.

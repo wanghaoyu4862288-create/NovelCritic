@@ -4,7 +4,7 @@
 
 > NovelCritic provides structured, traceable, repeatable evaluation to help authors understand how a work performs. It does not decide what a work is worth, and AI cannot objectively judge literary value.
 
-**Status:** v0.1.0, initial functional release. It is verified in DeepSeek Harness (DSH) 0.3.0-rc.2 and conforms to the Agent Skills `SKILL.md` format. The first benchmark baseline and its limitations are recorded in [`tests/results/FINAL-TEST-REPORT.md`](tests/results/FINAL-TEST-REPORT.md). The live reviews were run in isolated reviewer contexts, not newly created persistent DSH sessions; the report documents that scope and the remaining calibration questions.
+**Status:** v0.1.1, review-guidance patch release. It is verified in DeepSeek Harness (DSH) 0.3.0-rc.2 and conforms to the Agent Skills `SKILL.md` format. The six dimension weights, scoring anchors, grade bands, total formula, and `scoring_method` are unchanged from v0.1.0. The v0.1.0 benchmark baseline and its limitations remain recorded in [`tests/results/FINAL-TEST-REPORT.md`](tests/results/FINAL-TEST-REPORT.md); that baseline predates this patch and was not re-run. The live reviews were run in isolated reviewer contexts, not newly created persistent DSH sessions; the report documents that scope and the remaining calibration questions.
 
 ## What it is
 

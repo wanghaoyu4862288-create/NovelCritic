@@ -5,8 +5,8 @@ license: MIT
 compatibility: Requires the submitted text and any canon the user wants checked. No network access or external services. Optional history and calibration tools require Node.js 20+ and local files; not needed for a review.
 metadata:
   author: NovelCritic contributors
-  version: "0.1.0"
-  status: initial-release
+  version: "0.1.1"
+  status: patch-release
 ---
 
 # NovelCritic
@@ -39,6 +39,10 @@ Classify the material as a complete chapter, an excerpt, a multi-chapter batch, 
 
 If a missing item would change the result, ask one compact question. If it would not, proceed and state the limitation. Never stall a review when the text itself is sufficient for a provisional assessment.
 
+For later-volume chapters of a serialized work, assume the intended reader has read earlier material unless the user asks for a new-reader or standalone assessment. Do not assume that a returning reader remembers every prior detail, and do not require the chapter to repeat old setup. State the reader assumption in the report, for example "serialized returning reader" or "first-time reader / standalone assessment".
+
+Prior chapters, canon, or setting material that were not supplied are scope and confidence limits, not defects. Do not lower any dimension or total solely because that context is unavailable. Evaluate reader-memory burden only when the supplied text gives concrete evidence for it; when prior setup cannot be verified, state that limitation rather than deducting points. Internal ambiguity, broken causality, or contradiction in the supplied text can still be evaluated normally.
+
 ### 2. Read for the chapter's task
 
 Read the full submission once without scoring. Then identify:
@@ -70,6 +74,8 @@ Load `references/scoring-rubric.md` before scoring. Apply the definitions, ancho
 4. Write a short reason tied to the score. A deduction must be explained. If there is no material issue, do not deduct merely to look strict.
 
 If the supplied material cannot support one or more dimensions, mark those dimensions "insufficient material" rather than guessing. **Do not issue an overall total unless all six dimensions have been scored.** A partial review is preferable to a false precision.
+
+For a declared unfinished chapter or fragment, do not issue an overall total. Score only dimensions that the supplied material independently supports, and label each numeric score as provisional for the fragment. Mark unsupported dimensions "insufficient material". Never deduct points for events, relationships, character development, or rules that the fragment has not yet reached.
 
 ### 5. Compute and check the score
 
@@ -123,6 +129,8 @@ Use these priorities:
 
 Priorities describe impact, not how easy something is to fix. A P0 must not be invented from a clue that could be an intended mystery; mark such a case unverified and ask for confirmation instead.
 
+Local typos, dropped characters, and common collocation errors that do not impede understanding or cause misreading are normally P2. Reserve P1 mechanical findings for errors that are dense enough to create a material reading barrier or make key information ambiguous. Information dumping, structural problems, and other issues keep the impact definitions above. Priority and dimension score are separate judgments: lowering an issue's priority does not automatically raise a language score.
+
 ### 8. Give a recommendation and confidence
 
 Choose one of:
@@ -139,9 +147,11 @@ Confidence is **high**, **medium**, or **low**, and describes the sufficiency of
 
 ### 9. Persist only when appropriate
 
-If the user has configured a review history, or asks to save this review, append a record using `scripts/history.mjs` (or provide the equivalent JSON if no filesystem tool is available). Never overwrite an older review record; a re-review is a new record. The history file belongs in the author's workspace, not the skill directory. Do not store the manuscript itself in the history file.
+Only save a review when the user explicitly asks to save it, or a history file is already configured for this project. In that case append a record using `scripts/history.mjs` (or provide the equivalent JSON if no filesystem tool is available). Never overwrite an older review record; a re-review is a new record. The history file belongs in the author's workspace, not the skill directory. Do not store the manuscript itself in the history file.
 
-If no history location is known and the user did not ask to persist, include a ready-to-save JSON record in a fenced block and tell the user how to save it. Do not silently create project files.
+Do not output a history JSON block by default. If the user asks to save but no history location is known, provide a ready-to-save JSON record in a fenced block and tell the user how to save it. Do not silently create project files.
+
+A review with any unscored dimension has no total. Do not append it to formal history, and do not invent scores to fit the history schema. Wait until all six dimensions have valid scores and a total before saving a formal record.
 
 ## Required report shape
 

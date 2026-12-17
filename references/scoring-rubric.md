@@ -149,7 +149,7 @@ Bands are deliberately performance-based, not effort-based. Length, complexity, 
 | 9–10 | Several conflicts or rule bends; exposition displaces scene; characters act on information they should not have. |
 | 0–8 | The world is contradictory or arbitrary, or facts behave however the scene needs. |
 
-**Do not penalise:** an unexplained mystery, a rule the text has not yet revealed, a deliberate unreliability, a limited material scope, or a gap that only exists because no setting bible was supplied. Distinguish a confirmed violation, an open question, and a possible future explanation.
+**Do not penalise:** an unexplained mystery, a rule the text has not yet revealed, a deliberate unreliability, a limited material scope, or a gap that only exists because no setting bible or prior chapters were supplied. Distinguish a confirmed violation, an open question, and a possible future explanation.
 
 **Evidence prompts:** Which supplied rule applies? Where does the text state it? What does the character know, and when did they learn it? Is this a contradiction with confirmed canon, or simply an unexplained element?
 
@@ -175,6 +175,7 @@ Bands are deliberately performance-based, not effort-based. Length, complexity, 
 
 - **Single-chapter score vs volume contribution.** Never adjust a chapter score because the chapter is setup, essential, or redundant in the volume; discuss that separately.
 - **Evidence over volume.** Three clear supporting passages outweigh a page of adjectives. Lack of evidence is not proof of a defect.
+- **Context and reader memory.** Unprovided prior chapters, canon, or setting material are scope and confidence limits, not defects. For later volumes, assume a returning reader who has read earlier material unless the user requests a new-reader or standalone assessment. Do not assume perfect recall or require the chapter to repeat old setup. Evaluate reader-memory burden only when the supplied text provides concrete evidence; if prior setup cannot be verified, state the limitation rather than deducting points. Internal ambiguity, broken causality, or contradiction in the supplied text remains a valid basis for evaluation.
 - **No double counting.** One root cause may affect several dimensions only when it genuinely impairs each: explain the distinct cost in each dimension.
 - **No mechanical quotas.** A chapter can be strong in five dimensions and weak in one. Do not invent a weakness so every report looks balanced.
 - **No false precision.** If the material is too partial to judge a dimension, mark it unscored and do not issue a total.
