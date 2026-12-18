@@ -45,7 +45,7 @@ Each record contains:
 | `reviewed_at` | Date or ISO timestamp. |
 | `report_mode` | `standard` or `deep`. |
 | `confidence` | `high`, `medium`, or `low`. |
-| `review_mode` | Usually `default`; use a descriptive value for strict-editor or other scored variants. Reader-only and continuity-only reviews are not score records. |
+| `review_mode` | Usually `default`; use a descriptive value for strict-editor, `hybrid`, or other scored variants. Reader-only and continuity-only reviews are not score records. |
 | `is_rereview` | Whether this review follows an earlier review of the chapter. |
 | `previous_review_id` | Required when `is_rereview` is true; must exist in the history. |
 | `scores` | The six integer dimension scores. |
@@ -60,6 +60,8 @@ Each record contains:
 | `recorded_at` | Set by the script. |
 
 Never store the manuscript itself in the history file. The hash is for identifying the text, not reproducing it.
+
+Hybrid review saves with the existing schema and scoring method: `report_mode` remains `standard` or `deep`, while `review_mode` records `hybrid`. The two perspectives in the report do not create separate records, separate scores, or a new `scoring_method`.
 
 ### Append-only behavior
 

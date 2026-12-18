@@ -208,6 +208,12 @@ async function main(argv) {
     process.stdout.write(`${usage()}\n`);
     return;
   }
+  const knownOptions = new Set(['--json', '--help', '-h']);
+  for (const arg of args) {
+    if (arg.startsWith('-') && arg !== '-' && !knownOptions.has(arg)) {
+      throw new Error(`unknown option: ${arg}`);
+    }
+  }
   const json = args.includes('--json');
   const positional = args.filter((arg) => !arg.startsWith('-') || arg === '-');
   if (positional.length > 1) throw new Error('only one input file is accepted');

@@ -1,6 +1,6 @@
 {
   "scoring_method": "six-dimension-100-v1",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "dimensions": [
     {
       "key": "plot_structure",

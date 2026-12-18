@@ -19,6 +19,7 @@ Both modes report the same score for the same text and evidence. **Standard** is
 - In section 1, state the reader assumption: serialized returning reader, first-time reader / standalone assessment, or unspecified. For later-volume chapters, assume a returning reader who has read earlier material unless the user requests a new-reader or standalone assessment; do not assume perfect recall, require the chapter to recap old setup, or deduct merely because prior chapters or setting material were not supplied.
 - For suspected coinages or typo-like wordings without a clear standard form, point to the specific collocation problem and mark it as "疑似搭配问题，请作者确认原词". Do not offer multiple semantically divergent replacements unless the context supports one. Clear errors can still receive ordinary copy-editing suggestions.
 - Do not include a polished replacement chapter. If the user explicitly asks for revision help after the review, label any illustration "可选示例，非必须修改", keep it brief, and do not claim to have edited any file.
+- Only for an explicitly requested hybrid review, add the dual-perspective subsection from "Hybrid review subsection" inside section 3 (3.7 in the standard report, 3.9 in the deep report). Keep all nine top-level sections, the six scores, and the total unchanged. Do not add this subsection to the default report or other modes.
 
 ## Standard report skeleton
 
@@ -36,7 +37,7 @@ Use this by default. It should be readable in one sitting and should not repeat 
 - 已提供整卷大纲：是 / 否 / 部分
 - 类型与目标读者（如已知）：
 - 读者假设：追更读者 / 首次阅读者或独立阅读评估 / 未指定
-- 评审模式 / 报告模式：默认 / 标准
+- 评审模式 / 报告模式：默认 / 标准（混合审阅写「混合审阅（编辑视角 + 读者视角）」）
 
 ## 2. 综合评分
 
@@ -86,6 +87,12 @@ Use this by default. It should be readable in one sitting and should not repeat 
 ### 3.6 阅读体验 — 8/10（良好）
 
 ...
+
+### 3.7 编辑视角与读者视角（仅混合审阅）
+
+- **编辑视角评价：** 从叙事逻辑、人物塑造、情节结构、文笔与表达、节奏控制、设定一致性等方面给出创作层判断；附原文依据与可改进处。
+- **读者视角评价：** 在「读者假设」下，按阅读顺序说明理解难度、信息混淆、人物/事件记忆负担、情节衔接、阅读中的疑惑，以及阅读体验与情绪反馈；区分原文所示、可能反应与推断。
+- **视角一致或分歧说明：** 一致则简述；分歧则分别保留两种判断并解释原因，不平均、不强行合并、不因此改分。
 
 ## 4. 最成功的三个地方
 
@@ -148,7 +155,7 @@ Use when the author explicitly asks for a deep review, when the work is being pr
 - 材料清单（前文、设定集、大纲、版本、类型/目标读者）：
 - 读者假设：追更读者 / 首次阅读者或独立阅读评估 / 未指定
 - 材料完整度与评价边界：
-- 评审模式 / 报告模式：默认 / 深度
+- 评审模式 / 报告模式：默认 / 深度（混合审阅写「混合审阅（编辑视角 + 读者视角）」）
 
 ## 2. 综合评分
 
@@ -224,6 +231,13 @@ Use when the author explicitly asks for a deep review, when the work is being pr
 - 明确的矛盾、未解释项、暂无法判断项：
 - 未提供设定集时，明确说明只能就本章内部一致性作判断。
 
+### 3.9 编辑视角与读者视角（仅混合审阅）
+
+- **编辑视角评价：** 展开叙事逻辑、人物塑造、情节结构、文笔与表达、节奏控制、设定一致性及创作层面的可改进处；附原文依据。
+- **读者视角评价：** 说明读者假设与阅读位置，按阅读顺序展开理解难度、信息混淆、人物/事件记忆负担、情节衔接、阅读中的疑惑与情绪反馈；区分原文依据、可能反应和个人推断。
+- **后续材料说明（如已提供）：** 说明后续材料如何影响当前判断，不假装不知道已提供剧情，也不把后续材料当作读者阅读当时已经知道的信息。
+- **视角一致或分歧说明：** 一致则简述；分歧则分别保留编辑判断与读者判断，解释原因，不平均、不强行合并、不因此改分。
+
 ## 4. 最成功的三个地方
 
 1. **……** — 证据：「……」；为何有效：……
@@ -262,6 +276,34 @@ Use when the author explicitly asks for a deep review, when the work is being pr
 - Scene and continuity analysis are diagnostic support, not new scores. Keep the six-dimension total unchanged.
 - Detailed revision suggestions are advice. Distinguish a required correction (P0/P1) from an optional direction (P2) and from taste (P3). Do not present a rewrite as the only legitimate solution.
 - If the author asks for more than three issues, keep the top three in the required section and put additional lower-impact observations in a clearly labeled appendix, not in the scored core.
+
+## Hybrid review subsection (only when explicitly requested)
+
+Hybrid review is one reviewer using two explicitly labeled perspectives inside section 3. It is not two agents, not a second scorecard, and not a change to the default report. Use the subsection below as 3.7 (standard) or 3.9 (deep), keeping the nine top-level sections and all scores unchanged. State the reader assumption from section 1 again in the reader block; do not switch assumptions silently.
+
+```markdown
+### 3.7 / 3.9 编辑视角与读者视角（仅混合审阅）
+
+- **编辑视角评价：**
+  - 创作层判断（叙事逻辑 / 人物塑造 / 情节结构 / 文笔与表达 / 节奏控制 / 设定一致性）：
+  - 原文依据：
+  - 可改进处（与审美偏好分开）：
+- **读者视角评价：**
+  - 读者假设与阅读位置：
+  - 理解难度 / 信息混淆 / 人物与事件记忆负担 / 情节衔接：
+  - 阅读中的疑惑、体验与情绪反馈：
+  - 依据与推断边界（区分原文所示、可能反应与个人推断）：
+- **视角一致或分歧说明：**
+  - 一致：……（若确无分歧，不为制造差异而硬写）
+  - 分歧（如有）：编辑判断为……；读者判断为……；分歧原因是……；两种判断均保留，不合并为一个结论，也不因此改变分数。
+```
+
+Apply these checks before delivery:
+
+- Both `编辑视角评价` and `读者视角评价` are present and clearly labeled; the reader block addresses comprehension, memory burden, transitions, questions while reading, and emotional/reading experience.
+- The reader perspective does not pretend the reviewer is ignorant of supplied later plot, outline, or canon. It separates what the text has made available at a reading position from what the reviewer knows from later supplied material.
+- A disagreement is kept and explained; when the perspectives agree, say so briefly. Never force a difference, average the views, or change the six-dimension scores because of this subsection.
+- Reader reactions are plausible single-reviewer judgments with evidence and uncertainty labels, not fabricated audience data or a second set of scores.
 
 ## History record JSON
 

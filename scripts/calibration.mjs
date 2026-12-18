@@ -49,7 +49,9 @@ function validateResults(results, label, minimum) {
   if (!Array.isArray(results) || results.length < minimum) {
     fail(`${label} requires at least ${minimum} review results`);
   }
-  return results.map((result) => (typeof result === 'string' ? loadReviewResult(result) : result));
+  // Normalize both file paths and result-shaped objects. Accepting objects
+  // without validation let a forged or stale total bypass the scoring engine.
+  return results.map((result) => loadReviewResult(result));
 }
 
 /**
@@ -228,6 +230,10 @@ async function main(argv) {
     return;
   }
   const json = args.includes('--json');
+  const knownOptions = new Set(['--json', '--help', '-h']);
+  for (const arg of args) {
+    if (arg.startsWith('-') && !knownOptions.has(arg)) fail(`unknown option: ${arg}`);
+  }
   const positional = args.filter((arg) => !arg.startsWith('-'));
   const [command, ...files] = positional;
 

@@ -23,7 +23,7 @@ function usage() {
     'For DSH project scope, use: --dest .dsh/skills/novelcritic',
     'For another Agent Skills-compatible client, pass that client\'s skills directory.',
     '',
-    'The directory is copied whole except .git, node_modules, .github and tests/results.',
+    'The directory is copied whole except .git, .dsh, node_modules, .github, AGENTS.md and tests/results.',
   ].join('\n');
 }
 
@@ -76,6 +76,7 @@ function install({ destination, force }) {
     if (source === destination || source.startsWith(`${destination}${path.sep}`)) return false;
     const relative = path.relative(SOURCE_ROOT, source).replaceAll('\\', '/');
     if (relative === '') return true;
+    if (relative === 'AGENTS.md') return false;
     if (relative === 'tests/results') return true;
     if (relative.startsWith('tests/results/')) return relative === 'tests/results/README.md';
     const segments = relative.split('/');

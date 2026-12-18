@@ -147,6 +147,59 @@ A numeric difference does not prove improvement by itself. Explain it with the a
 
 Do not rewrite either version during the comparison. If the author explicitly asks for a proposed revision, keep it as a separately labeled, optional suggestion after the comparison.
 
+## F. Hybrid review (editor + reader perspectives) / 混合审阅
+
+**Purpose:** one review that answers two different questions about the same text: how well it is made (editor perspective) and how an ordinary reader may experience it while reading (reader perspective). Use this mode only when the author explicitly asks for a hybrid review, dual-perspective review, or "编辑视角 + 读者视角". It is one reviewer wearing two clearly labeled lenses, not two agents and not two reviews with separate scores.
+
+### What stays fixed
+
+- Use the normal scored review, in either the standard or deep report, with the same nine top-level sections and their order.
+- Keep the fixed six dimensions, maxima, integer scores, arithmetic total, grade bands, P0–P3 priorities, recommendation, confidence, and evidence rules unchanged. Add no second total and no perspective weighting. Do not change a score merely because one perspective would score it differently.
+- The only report addition is the labeled dual-perspective subsection inside section 3: **3.7 in the standard report** and **3.9 in the deep report**. It contains `编辑视角评价`, `读者视角评价`, and `视角一致或分歧说明`. Do not add a new top-level section.
+
+### 编辑视角评价 (Editor perspective)
+
+Assess the text as a craftsperson or development editor:
+
+- narrative logic and causal clarity;
+- character credibility, voice, agency, and relationship movement;
+- plot and scene structure, setup, turn, and payoff;
+- prose, expression, dialogue, and clarity;
+- pacing, transitions, and attention control;
+- setting and internal/supplied-canon consistency;
+- concrete revision opportunities, separated from taste preferences and without rewriting the prose.
+
+Anchor every material judgment in a short exact quotation, a supplied canon rule, or a precise location in the text. Strictness does not require manufacturing a defect.
+
+### 读者视角评价 (Reader perspective)
+
+Assess the experience of an ordinary reader moving through the supplied text in reading order:
+
+- comprehension difficulty and immediate clarity;
+- confusing references, terms, or competing pieces of information;
+- memory burden for characters, relationships, places, and recent events;
+- whether scene and plot transitions are easy to follow;
+- questions or doubts that arise at a particular point in the reading;
+- engagement, emotional response, drag, immersion, and desire to continue.
+
+Use these boundaries:
+
+1. **State the reader assumption.** Use the same returning-reader / first-time-reader / unspecified assumption recorded in section 1. Do not silently switch assumptions between the editor and reader lenses.
+2. **Do not claim audience data.** This is one careful reviewer's perspective on a plausible ordinary reading, not a survey or a representative audience. Qualify uncertain reactions as inference or possibility; do not invent multiple reader personas.
+3. **Do not pretend to be ignorant of supplied later material.** You may know supplied later chapters, an outline, or canon. Reconstruct what the text has given a reader *at a given point in reading order* and distinguish that from what you know from later material. If supplied later material resolves a question, say that explicitly instead of claiming a reader would remain confused; if later material was not supplied, do not assume it resolves or creates a contradiction.
+4. **Do not turn intentional choices or missing scope into defects automatically.** A clue left open on purpose, a slow scene, an unlikeable character, or prior context that was simply not supplied is not a reading failure without concrete evidence in the supplied text. Reader-memory burden needs a specific cue in the current text.
+5. **Separate observation from diagnosis.** Report the possible reading effect first. Keep the editorial explanation for why it happens, and label uncertain reader effects as inference rather than fact.
+
+### Agreement and disagreement
+
+The two perspectives may reach different judgments about the same passage. Keep both judgments rather than averaging them into one verdict:
+
+- **Agreement:** state briefly that both perspectives converge, without repeating the same quotation.
+- **Disagreement:** present the editor judgment and the reader judgment separately, point to the same evidence or exact location, and explain the divergence (for example, a deliberately withheld clue that the editor judges effective may still leave a first-time reader unsure who is speaking). Do not force a disagreement to look balanced, and do not resolve it by silently changing the score.
+- Section 5 remains the capped, impact-ordered editorial issue list. A reader-perspective difficulty may explain a reader cost, but it does not automatically become a P0/P1 or change a dimension score.
+
+Use the exact subsection skeleton in `references/output-template.md`. Record a saved hybrid review with the existing schema: `report_mode` stays `standard` or `deep`, and `review_mode` is `hybrid` (or another descriptive value).
+
 ## Combined modes
 
 When the author asks for a combination, keep the parts visibly separate. For example:
@@ -156,3 +209,5 @@ When the author asks for a combination, keep the parts visibly separate. For exa
 3. Version comparison appendix.
 
 Do not let continuity findings silently change a score. If a continuity conflict would change the chapter score, state the revised score and the reason explicitly, or state that the score is provisional pending author confirmation.
+
+The hybrid review above is a defined single scored mode, not a license to blend other modes silently. A hybrid review combined with continuity, version comparison, or another specialized mode keeps that additional part visibly separate and follows its own scoring boundary.

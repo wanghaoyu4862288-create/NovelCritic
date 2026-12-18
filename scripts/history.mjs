@@ -214,7 +214,10 @@ export function normalizeRecord(input, {
     textSha256 = input.text_sha256.toLowerCase();
   }
   let notes = '';
-  if (input.notes !== undefined) notes = String(input.notes);
+  if (input.notes !== undefined) {
+    if (typeof input.notes !== 'string') fail('"notes" must be a string');
+    notes = input.notes;
+  }
 
   return {
     review_id: reviewId,
@@ -296,6 +299,7 @@ function readStdin() {
 function parseFlags(tokens) {
   const flags = {};
   const positional = [];
+  const valueFlags = new Set(['file', 'book', 'input', 'review-id', 'reason']);
   for (let index = 0; index < tokens.length; index += 1) {
     const token = tokens[index];
     if (token.startsWith('--')) {
@@ -304,6 +308,7 @@ function parseFlags(tokens) {
         flags[key] = true;
         continue;
       }
+      if (!valueFlags.has(key)) fail(`unknown option: --${key}`);
       if (index + 1 >= tokens.length) fail(`option --${key} needs a value`);
       flags[key] = tokens[index + 1];
       index += 1;
@@ -333,7 +338,18 @@ async function main(argv) {
     process.stdout.write(`${usage()}\n`);
     return;
   }
-  const { flags } = parseFlags(rest);
+  const allowedByCommand = {
+    init: new Set(['file', 'book', 'force']),
+    append: new Set(['file', 'input', 'book']),
+    list: new Set(['file']),
+    reference: new Set(['file', 'review-id', 'reason']),
+  };
+  if (!Object.hasOwn(allowedByCommand, command)) fail(`unknown command "${command}"`);
+  const { flags, positional } = parseFlags(rest);
+  if (positional.length > 0) fail(`unexpected positional argument: ${positional[0]}`);
+  for (const key of Object.keys(flags)) {
+    if (!allowedByCommand[command].has(key)) fail(`option --${key} is not valid for "${command}"`);
+  }
   const file = flags.file;
   if (!file) fail('--file is required');
 
@@ -381,7 +397,6 @@ async function main(argv) {
     return;
   }
 
-  fail(`unknown command "${command}"`);
 }
 
 const isMain = (() => {

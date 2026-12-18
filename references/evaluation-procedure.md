@@ -7,10 +7,10 @@ Use this checklist when a review is complex, when the user asks for a rigorous p
 Decide whether the request is:
 
 - a default scored review (standard or deep report);
-- reader-only, strict-editor, volume-structure, continuity-check, or version-comparison;
+- reader-only, strict-editor, hybrid review, volume-structure, continuity-check, or version-comparison;
 - a re-review or calibration run.
 
-State the mode in the report. Do not silently mix modes: a continuity report must not produce a six-dimension total, a reader report must not smuggle in scores, and a version comparison must not pretend to be a fresh review of one version.
+State the mode in the report. Do not silently mix modes: a continuity report must not produce a six-dimension total, a reader report must not smuggle in scores, and a version comparison must not pretend to be a fresh review of one version. A requested hybrid review is the defined scored mode in `references/modes.md` section F: its two labeled perspectives stay inside section 3 and do not change the scores or turn the report into two reviews.
 
 Inventory the material:
 
@@ -157,6 +157,14 @@ Read the experiential question after the analytical ones, not before; this reduc
 
 Reading experience is the most preference-sensitive dimension. Still, it is not an excuse to avoid craft analysis: a clear cause such as an unclear referent or a repeated explanation belongs in its relevant dimension; the experience dimension captures the cumulative effect.
 
+### 4.7 Hybrid perspectives (only when explicitly requested)
+
+When the author asks for a hybrid review, prepare the two labeled perspective blocks that belong inside section 3 (3.7 standard / 3.9 deep). Keep one reviewer, one reader assumption, and one score set:
+
+- **Editor perspective:** diagnose craft in the six domains (narrative logic, character, plot/structure, prose, pacing, consistency) and name evidence-bound revision opportunities without writing the revision.
+- **Reader perspective:** describe the plausible in-process experience of an ordinary reader: comprehension, confusion, memory burden, transitions, questions arising while reading, and emotional engagement. Use only what the text has made available at that reading point in the reconstruction, while honestly retaining whatever later material the reviewer was supplied. If later supplied material resolves a question, say so; do not pretend the reviewer forgot it.
+- Record agreement briefly, or keep both different judgments and explain the divergence. Do not force a difference, average perspectives, add a second total, or alter a score because of this block. See `references/modes.md` section F and `references/output-template.md` for the exact labels.
+
 ## 5. Assign scores
 
 1. For each dimension, select the band based on the weight of evidence.
@@ -243,6 +251,7 @@ Run this checklist on the draft:
 - [ ] Preferences (P3) are separated from defects (P0/P1).
 - [ ] Missing context is disclosed; the reviewer does not claim to have verified the contents of unavailable prior chapters. Later-volume chapters are still assessed from the stated returning-reader perspective unless the user requests otherwise.
 - [ ] Missing prior chapters, canon, or setting material is treated as a scope and confidence limit, not a deduction. The reader assumption is stated; later-volume readers are not assumed to remember every prior detail or require a recap of old setup. Reader-memory burden has concrete textual support, and unverifiable prior setup is marked as such.
+- [ ] If no reviewable text was supplied, no score, quotation, or total was invented and the user was asked for the text. If a long text was only partly read, the report states exactly what was covered, does not claim evaluation of unread portions, and does not total unsupported dimensions.
 - [ ] A declared unfinished chapter or fragment has no overall total and no invented dimension scores; any numeric scores are labelled provisional for the fragment, and no deduction rests on events, relationships, character development, or rules the fragment has not yet reached.
 - [ ] Unexplained clues are flagged as open questions, not declared plot holes.
 - [ ] A logical inconsistency is not confused with a character's intentional lie, mistake, or secrecy.
@@ -251,6 +260,7 @@ Run this checklist on the draft:
 - [ ] The recommendation matches the priority list; the confidence matches the material.
 - [ ] No test scores, citations, page numbers, or history entries are fabricated.
 - [ ] The standard report is compact; the deep report adds evidence, not repetition.
+- [ ] If the review is explicitly hybrid, section 3 contains both labeled `编辑视角评价` and `读者视角评价` blocks (no new top-level section); the reader block respects the in-process knowledge boundary without pretending the reviewer is ignorant of supplied later material; agreement or disagreement is explained, not forced or averaged; the six scores and total are unchanged by the perspective split.
 
 If a check fails, fix the report before sending it. Do not expose private scratch reasoning; show the resulting judgments and evidence.
 

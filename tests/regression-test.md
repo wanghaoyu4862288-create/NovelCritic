@@ -27,7 +27,14 @@ This runs:
    - history is append-only; duplicate IDs and mismatched totals are rejected;
    - re-review links require an existing previous record;
    - reference-chapter marking does not change old scores;
+   - non-string notes are rejected without changing existing history; hybrid records use the existing scoring schema;
    - calibration repeat/ladder/version computations;
+   - calibration analyses validate result-shaped objects as well as files, so forged totals cannot pass;
+   - CLI tools reject empty input, malformed JSON, unknown options, and stray arguments with controlled errors;
+   - all five original specialized modes, both report depths, and the nine top-level section headings remain documented;
+   - the hybrid review contract keeps one score set and adds only the labeled editor/reader subsection, with no forced disagreement and an honest in-process reader boundary;
+   - empty or only partially read text has a fail-closed handling rule;
+   - the installer produces a self-contained v0.1.2 copy without `AGENTS.md`, `.dsh`, or benchmark files, keeping only `tests/results/README.md` from results;
    - package validation passes.
 
 CI runs the same commands on Node 20, 22, and 24.
@@ -39,9 +46,25 @@ The unit tests verify mechanics. They cannot verify:
 - whether actual reviews use evidence well;
 - whether score levels match the rubric's intent;
 - whether strengths and issues remain stable across sessions;
-- whether a reviewer avoids rewriting the manuscript.
+- whether a reviewer avoids rewriting the manuscript;
+- whether a hybrid reviewer keeps the editor and reader judgments genuinely separate, applies the reader's in-process knowledge boundary, and preserves a real disagreement instead of manufacturing or averaging one.
 
 Those require the live protocols in this directory. A passing `npm run check` is necessary but not sufficient.
+
+## Hybrid review regression (manual / live)
+
+After changing the hybrid guidance, run a fresh reviewer context on a supplied chapter twice: once with the standard report and once with the deep report. Check the report, not a desired score:
+
+1. All nine top-level sections remain present and in order; the standard report uses subsection `3.7` and the deep report uses `3.9` for the dual perspective; no new top-level section appears.
+2. `编辑视角评价`, `读者视角评价`, and `视角一致或分歧说明` are all present. The editor block covers craft diagnosis and revision opportunities; the reader block covers comprehension, memory burden, transitions, questions while reading, and emotional experience.
+3. Both perspectives use one reader assumption and one set of six scores. The total remains the arithmetic sum of those scores; the perspectives add no second total and do not silently reweight anything.
+4. The reader block separates what the text has made available at that reading point from what the reviewer knows from supplied later material. If later material was supplied, the reviewer says so rather than pretending to be ignorant.
+5. Agreement is stated without padding. If there is disagreement, both judgments remain with the same evidence/location and an explanation; the reviewer neither forces a difference nor averages it away.
+6. A reader-perspective confusion is not automatically declared a P0/P1 or used to change a score; deliberate ambiguity and unprovided prior context are not automatically defects.
+7. A saved record, if requested, still uses `report_mode: standard|deep` and `review_mode: hybrid` with `scoring_method: six-dimension-100-v1`. No manuscript text is stored.
+8. Mode-isolation check (separate fresh contexts): a default standard review and a strict-editor standard review both keep `3.1`–`3.6` without a `3.7`/`3.9` dual-perspective subsection or hybrid labels. Reader-only and continuity reports contain no dimension scores, total, or grade.
+
+This live check is qualitative. The mechanical suite verifies the documented contract and history compatibility, not the model's actual adherence; do not fabricate a pass for the live check.
 
 ## Live regression after changing the rubric or skill
 

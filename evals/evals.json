@@ -41,6 +41,14 @@
       "files": [
         "tests/fixtures/version-pair-blind.md"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Use NovelCritic's hybrid review mode on examples/sample-chapter.md with the standard report. Do not invent prior chapters or a setting bible. Keep the editor perspective and reader perspective distinct; if they disagree, retain and explain both.",
+      "expected_output": "One nine-section standard scored report using the fixed six dimensions and unchanged total arithmetic. Section 3 includes a clearly labeled subsection 3.7 with 编辑视角评价, 读者视角评价, and a 视角一致或分歧说明. The reader perspective states the reader assumption, addresses comprehension, memory burden, transitions, questions while reading, and emotional experience, and separates what the text gave the reader at that point from what the reviewer knows from supplied later material without pretending to be ignorant. Disagreements are preserved and explained, not forced or averaged; no second agent, no second total, and no score changes due to the perspectives.",
+      "files": [
+        "examples/sample-chapter.md"
+      ]
     }
   ]
 }

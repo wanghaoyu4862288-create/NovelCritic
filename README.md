@@ -4,7 +4,7 @@
 
 > NovelCritic provides structured, traceable, repeatable evaluation to help authors understand how a work performs. It does not decide what a work is worth, and AI cannot objectively judge literary value.
 
-**Status:** v0.1.1, review-guidance patch release. It is verified in DeepSeek Harness (DSH) 0.3.0-rc.2 and conforms to the Agent Skills `SKILL.md` format. The six dimension weights, scoring anchors, grade bands, total formula, and `scoring_method` are unchanged from v0.1.0. The v0.1.0 benchmark baseline and its limitations remain recorded in [`tests/results/FINAL-TEST-REPORT.md`](tests/results/FINAL-TEST-REPORT.md); that baseline predates this patch and was not re-run. The live reviews were run in isolated reviewer contexts, not newly created persistent DSH sessions; the report documents that scope and the remaining calibration questions.
+**Status:** v0.1.2, bug-fix and hybrid-review guidance patch. It is verified in DeepSeek Harness (DSH) 0.3.0-rc.2 and conforms to the Agent Skills `SKILL.md` format. The six dimension weights, scoring anchors, grade bands, total formula, and `scoring_method` are unchanged from v0.1.0. v0.1.2 adds an optional hybrid review contract and fixes calibration, history, and CLI edge cases without changing existing review modes. The v0.1.0 benchmark baseline and its limitations remain recorded in [`tests/results/FINAL-TEST-REPORT.md`](tests/results/FINAL-TEST-REPORT.md); that baseline predates these patches and was not re-run. No live benchmark has yet been run for the hybrid guidance. The recorded live reviews were run in isolated reviewer contexts, not newly created persistent DSH sessions; the report documents that scope and the remaining calibration questions.
 
 ## What it is
 
@@ -61,12 +61,15 @@ Each dimension maps by percentage to Excellent / Good / Competent / Weak / Serio
 
 Both modes use the same scale and must agree on the same text. Neither mode forces three strengths or three issues. The full template is [`references/output-template.md`](references/output-template.md).
 
+**Hybrid review** is an optional scored variant of either depth, not a change to the default reports. It keeps the nine top-level sections and one score set, and adds a clearly labeled `编辑视角评价 / 读者视角评价` subsection inside section 3 (`3.7` standard, `3.9` deep). The two perspectives can agree or disagree; disagreements are retained and explained, never averaged or manufactured. A saved hybrid review still uses `report_mode: standard|deep` and sets `review_mode: hybrid`.
+
 ### Specialized modes
 
 Ask for one explicitly:
 
 - **Reader-only** — reactions, not scores.
 - **Strict editor** — a focused defect audit without manufactured severity.
+- **Hybrid review** — one scored report with distinct editor and reader perspectives inside section 3; no second agent, no second total, and no forced disagreement.
 - **Volume structure** — multi-chapter structure, arcs, repetition, pacing, payoffs, and necessity.
 - **Continuity check** — facts, knowledge, timeline, objects, abilities, and world rules; no scores.
 - **Version comparison** — actual changes, gains, regressions, style drift, and preference; blind when requested.
@@ -97,7 +100,7 @@ node scripts/install-skill.mjs --dest .dsh/skills/novelcritic
 node scripts/install-skill.mjs --dest "<client-skills-dir>/novelcritic"
 ```
 
-Use `--force` to replace an existing installed copy. The installed directory must be named `novelcritic`. The install script copies the package contents but excludes `.git`, `node_modules`, `.github`, and `tests/results`.
+Use `--force` to replace an existing installed copy. The installed directory must be named `novelcritic`. The install script copies the package contents but excludes `.git`, `.dsh`, `node_modules`, `.github`, `AGENTS.md`, and `tests/results` (apart from `tests/results/README.md`).
 
 Manual installation is equivalent: copy the package contents into `<skills-dir>/novelcritic/` so that `<skills-dir>/novelcritic/SKILL.md` exists. If your client already has the skill loaded, load it again or start a new session.
 
@@ -123,9 +126,14 @@ Compare these two versions of chapter 3 using NovelCritic's version-comparison m
 Give me a reader-only reaction to this opening. Do not score it.
 ```
 
+```text
+Use NovelCritic's hybrid review on this chapter with the standard report. Keep editor perspective and reader perspective distinct; if they disagree, explain both instead of merging them.
+```
+
 Good inputs:
 
 - state the review mode and report depth if you want something other than the default;
+- for a hybrid review, state the same reader assumption (returning reader or first-time reader) you want both perspectives to use;
 - supply prior chapters/canon/outline when you want continuity or whole-volume claims;
 - do not tell the reviewer what score you expect; if you want a blind comparison, hide version labels;
 - for a workshop-like result, ask for one issue at a time or a deep report rather than several shallow passes.
@@ -163,9 +171,11 @@ Run the mechanical checks with no dependencies:
 npm run check
 ```
 
-This validates the package structure, frontmatter, rubric/table consistency, score arithmetic, grade boundaries, history immutability, and calibration calculations. The included GitHub Actions workflow runs it on Node 20, 22, and 24.
+This validates the package structure, frontmatter, rubric/table consistency, score arithmetic, grade boundaries, history immutability, calibration calculations, CLI failure modes, and the documented hybrid-review/report contract. The included GitHub Actions workflow runs it on Node 20, 22, and 24.
 
 The **live** tests require independent reviewer contexts; they cannot be run as a pure unit test. The v0.1.0 baseline was executed in isolated reviewer contexts. Its raw reports, inputs, and structured scores are kept under [`tests/results/`](tests/results/), with the analysis in [`FINAL-TEST-REPORT.md`](tests/results/FINAL-TEST-REPORT.md). The illustrative numbers in [`examples/sample-calibration.md`](examples/sample-calibration.md) are invented for format demonstration and are not evidence.
+
+For v0.1.2, single-pass isolated-context Live regression covered Hybrid Standard, Hybrid Deep, Reader-only, Strict-editor (standard), and Continuity, plus an extra default-standard mode-isolation check. All six completed: the hybrid reports kept one score set and both labeled perspectives, Reader-only and Continuity stayed unscored, and default/Strict-editor did not acquire the hybrid subsection. Raw reports are kept in ignored local staging; these are qualitative single-run checks, not persisted-session calibration or stored benchmark evidence.
 
 ## Reference research, attribution, and license
 
@@ -196,7 +206,7 @@ NovelCritic/
 │   ├── calibration.md            # History, reference chapters, re-review, stability
 │   ├── continuity-check.md       # Source hierarchy and conflict protocol
 │   ├── output-template.md        # Standard/deep skeletons and record format
-│   └── modes.md                  # Reader, strict, volume, continuity, version
+│   └── modes.md                  # Reader, strict, hybrid, volume, continuity, version
 ├── examples/
 │   ├── sample-chapter.md         # Original synthetic chapter
 │   ├── sample-review.md          # Deep worked report
@@ -227,6 +237,7 @@ NovelCritic/
 - **The bundled benchmark is a limited baseline.** The v0.1.0 report covers one model/version and short synthetic texts, and its live reviews used isolated reviewer contexts rather than separately persisted DSH sessions. It documents current stability targets, residual fixture ambiguities, and low-end calibration questions; it is not a guarantee of universal scoring stability.
 - **Context limits.** Whole-volume contribution and continuity can only be judged from supplied material. Long novels may need retrieval or chapter summaries produced by the user's own tooling; NovelCritic does not invent a memory system.
 - **Model and version effects.** Different models, prompts, or sampling settings can produce different reports. Stability targets are not guarantees.
+- **Hybrid review is a prompt contract, not a calibrated audience model.** It uses one reviewer and one score set; it does not create two agents or a new runtime service. Mechanical checks cover the package, report contract, and history compatibility, while live calibration of editor/reader output remains future work.
 - **No automatic continuity database.** It compares against supplied canon and summaries; it does not maintain a world-state database for you.
 - **No line-level editing.** Revision suggestions are directions, not copyediting. It does not rewrite chapters or silently apply edits.
 - **No platform-specific market scoring.** The six dimensions are craft-focused. Platform or market fit is a separate question and outside the default scale.
@@ -258,9 +269,9 @@ node scripts/install-skill.mjs --dest "$HOME/.dsh/skills/novelcritic"
 
 也可以把整个项目内容复制到 `<skills目录>/novelcritic/`，确保 `SKILL.md` 位于该目录下。项目级安装：`--dest .dsh/skills/novelcritic`。无需 `npm install`；评审本身不依赖网络或第三方工具。
 
-**使用：** 直接说「用 NovelCritic 评审这一章，标准报告」，或明确要求深度报告、纯读者模式、严格编辑模式、整卷结构、连续性检查、版本对比。若要有依据地判断连续性或整卷贡献，需要提供前文、设定集或大纲。未提供时，报告会说明限制。
+**使用：** 直接说「用 NovelCritic 评审这一章，标准报告」，或明确要求深度报告、纯读者模式、严格编辑模式、混合审阅、整卷结构、连续性检查、版本对比。若要有依据地判断连续性或整卷贡献，需要提供前文、设定集或大纲。未提供时，报告会说明限制。若未提供可评审正文（缺失、空文本或只有标题/说明），不会编造分数，会请求补文；长文未读完时会说明实际覆盖范围。
 
-**报告：** 默认标准报告包括规定的九个部分，篇幅紧凑；深度报告沿用同一套分数和证据标准，展开场景、结构、人物行为、连续性和修改方向。两种报告都不会为了凑数编造三个优点或三个问题。
+**报告：** 默认标准报告包括规定的九个部分，篇幅紧凑；深度报告沿用同一套分数和证据标准，展开场景、结构、人物行为、连续性和修改方向。两种报告都不会为了凑数编造三个优点或三个问题。明确要求「混合审阅」时，仍是同一套九段结构和一组六维分数，只在第 3 节增加「编辑视角评价」「读者视角评价」及一致/分歧说明；不新增总分，不强行制造或合并观点差异。
 
 **历史与测试：** `scripts/history.mjs` 维护追加式评审记录，旧记录不可覆盖；`tests/` 包含四项评分稳定性测试与回归测试；`npm run check` 做结构与算术自检。示例校准数字是格式演示，不是实际测试结果。v0.1.0 首次基准及其限制见 `tests/results/FINAL-TEST-REPORT.md`；本次 live 评审使用隔离的评审上下文，并非新建的持久化 DSH Session，详见报告。
 

@@ -1,11 +1,11 @@
 ---
 name: novelcritic
-description: Evidence-based fiction reviewer. Use when asked to review, critique, score, beta-read, continuity-check, compare, or calibrate a story chapter, excerpt, short story, light novel, web novel, or multi-chapter manuscript. Gives fixed 0-100 six-dimension scores with quoted evidence, separate whole-volume assessment, priorities, and confidence. Supports reader, strict-editor, volume, continuity, and version modes. Review only. Never ghostwrites or silently rewrites the author's prose.
+description: Evidence-based fiction reviewer. Use when asked to review, critique, score, beta-read, continuity-check, compare, or calibrate a story chapter, excerpt, short story, light novel, web novel, or multi-chapter manuscript. Gives fixed 0-100 six-dimension scores with quoted evidence, separate whole-volume assessment, priorities, and confidence. Supports reader, strict-editor, hybrid, volume, continuity, and version modes. Review only. Never ghostwrites or silently rewrites the author's prose.
 license: MIT
 compatibility: Requires the submitted text and any canon the user wants checked. No network access or external services. Optional history and calibration tools require Node.js 20+ and local files; not needed for a review.
 metadata:
   author: NovelCritic contributors
-  version: "0.1.1"
+  version: "0.1.2"
   status: patch-release
 ---
 
@@ -25,6 +25,7 @@ The core commitment is **traceable, repeatable review**: the same six weighted d
 - Do not force every chapter to contain combat, a twist, a cliffhanger, dense description, or a conventional protagonist. Judge the chapter against its own apparent narrative task, genre, and context.
 - Do not treat a difficult or unlikeable character, a deliberate slow scene, plain syntax, an unresolved clue, an unreliable narrator, or a nonstandard structure as a defect without textual evidence.
 - Distinguish reader reaction, editorial diagnosis, textual evidence, and reviewer preference in the report. Mark preferences as preferences.
+- In a hybrid review, keep **editor perspective** (craft diagnosis) and **reader perspective** (in-process comprehension, memory, and emotional experience) distinct. Do not pretend not to know supplied later material, do not invent reader reactions, and do not force the two perspectives to disagree.
 - Use the user's language unless they ask otherwise. Keep the fixed order and required sections.
 
 ## Review workflow
@@ -38,6 +39,8 @@ Classify the material as a complete chapter, an excerpt, a multi-chapter batch, 
 - what can and cannot be assessed from the supplied material.
 
 If a missing item would change the result, ask one compact question. If it would not, proceed and state the limitation. Never stall a review when the text itself is sufficient for a provisional assessment.
+
+If no reviewable text is supplied (missing, empty, whitespace-only, or only a title, metadata, or instructions), do not score, quote, or invent a review; ask the user to paste or attach the text. If the text is too long to read completely in the available context, state exactly which part was read and do not claim to have evaluated unread portions. Ask for a segmented review or mark unsupported dimensions unscored; never issue a total from a partial read.
 
 For later-volume chapters of a serialized work, assume the intended reader has read earlier material unless the user asks for a new-reader or standalone assessment. Do not assume that a returning reader remembers every prior detail, and do not require the chapter to repeat old setup. State the reader assumption in the report, for example "serialized returning reader" or "first-time reader / standalone assessment".
 
@@ -171,12 +174,15 @@ Use `references/output-template.md` for the exact skeleton and the distinction b
 
 When material is insufficient for a dimension, replace its numeric cell with "insufficient material". Then show the overall score as "not issued" and explain why. Do not show a partial sum as if it were a valid total.
 
+For an explicitly requested hybrid review, keep the same nine top-level sections and one set of scores. Add only the clearly labeled `编辑视角评价` and `读者视角评价` subsection inside section 3 (3.7 in the standard report, 3.9 in the deep report), with agreement or disagreement explained rather than averaged. See `references/modes.md` and `references/output-template.md`.
+
 ## Specialized modes
 
 Use `references/modes.md` when the user asks for a mode:
 
 - **Reader-only** — no scores; report interest, confusion, drag, emotional response, and desire to continue.
 - **Strict editor** — diagnose logic, character, narrative, language, and consistency problems without manufacturing defects.
+- **Hybrid review** — one scored standard/deep report that adds distinct `编辑视角评价` and `读者视角评价` inside section 3; it uses one reviewer and one score set, preserves disagreement instead of forcing or averaging it, and honors the reader's in-process knowledge boundary without pretending the reviewer forgot supplied later material.
 - **Volume structure** — read multiple chapters together; examine structure, character movement, repetition, pacing, payoffs, and chapter necessity. Do not alter individual chapter quality scores to reflect volume importance.
 - **Continuity check** — compare states, timeline, objects, abilities, world rules, and confirmed facts against supplied sources. No scoring.
 - **Version comparison** — compare two versions; report actual changes, gains, regressions, style drift, and a recommendation. Use blind evaluation when asked.
