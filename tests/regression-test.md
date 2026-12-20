@@ -18,7 +18,7 @@ This runs:
    - the dimension maxima sum to 100;
    - sample reports have all nine required sections;
    - JSON files parse;
-   - optional scripts import only Node built-ins and local modules;
+   - optional scripts import only declared dependencies/local modules (the quotation checker uses pinned `micromark` and `parse5`; other runtime scripts use Node built-ins);
    - the eval manifest is present with at least four cases.
 2. `npm test` — `tests/unit.test.mjs`:
    - grade boundaries and dimension bands;
@@ -34,7 +34,7 @@ This runs:
    - all five original specialized modes, both report depths, and the nine top-level section headings remain documented;
    - the hybrid review contract keeps one score set and adds only the labeled editor/reader subsection, with no forced disagreement and an honest in-process reader boundary;
    - empty or only partially read text has a fail-closed handling rule;
-   - the installer produces a self-contained v0.1.2 copy without `AGENTS.md`, `.dsh`, or benchmark files, keeping only `tests/results/README.md` from results;
+   - the installer produces a self-contained current-version copy without `AGENTS.md`, `.dsh`, or benchmark files, keeping only `tests/results/README.md` from results;
    - package validation passes.
 
 CI runs the same commands on Node 20, 22, and 24.

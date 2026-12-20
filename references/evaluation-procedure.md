@@ -245,7 +245,7 @@ Run this checklist on the draft:
 - [ ] The six weights are unchanged (20/20/15/20/15/10).
 - [ ] When all six dimensions are scored, the total is the exact sum of the six integer scores. When any dimension is unscored, no overall total is issued.
 - [ ] Each scored dimension has a score, band, and reason; every unscored dimension is marked "insufficient material" with a reason. No issue is invented to fill a slot.
-- [ ] Every quoted string is a contiguous verbatim substring of the supplied text; pronouns, function words, numbers, and punctuation are unchanged, and paraphrases are unquoted. If a quotation cannot be verified, it has been corrected or rewritten as an explicit paraphrase.
+- [ ] Every quoted string is a contiguous verbatim substring of the supplied text; pronouns, function words, numbers, and punctuation are unchanged, and paraphrases are unquoted. When possible, run `scripts/verify-quotes.mjs --source <supplied-file> --report <draft>` and resolve every unmatched or malformed span; the script checks textual presence only, not semantic support. If a quotation cannot be verified, it has been corrected or rewritten as an explicit paraphrase.
 - [ ] Every significant praise and deduction has a short exact quotation or precise source.
 - [ ] No quotation is reconstructed, translated-and-quoted, or invented.
 - [ ] Preferences (P3) are separated from defects (P0/P1).

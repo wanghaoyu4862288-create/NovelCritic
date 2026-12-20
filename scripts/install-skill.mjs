@@ -23,7 +23,8 @@ function usage() {
     'For DSH project scope, use: --dest .dsh/skills/novelcritic',
     'For another Agent Skills-compatible client, pass that client\'s skills directory.',
     '',
-    'The directory is copied whole except .git, .dsh, node_modules, .github, AGENTS.md and tests/results.',
+    'The directory is copied whole except .git, .dsh, .github, AGENTS.md and tests/results;',
+    'production dependencies from package-lock.json are copied into the installed node_modules.',
   ].join('\n');
 }
 
@@ -53,6 +54,22 @@ function parseArgs(argv) {
     force,
     destination: path.resolve(destination ?? path.join(os.homedir(), '.dsh', 'skills', 'novelcritic')),
   };
+}
+
+function copyRuntimeDependencies(destination) {
+  const lockFile = path.join(SOURCE_ROOT, 'package-lock.json');
+  if (!fs.existsSync(lockFile)) fail('package-lock.json is missing; run npm install before installing the skill');
+  const lock = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
+  for (const [relative, metadata] of Object.entries(lock.packages ?? {})) {
+    if (!relative.startsWith('node_modules/') || metadata.dev) continue;
+    const source = path.join(SOURCE_ROOT, relative);
+    const target = path.join(destination, relative);
+    if (!fs.existsSync(source)) {
+      fail(`runtime dependency is not installed: ${relative}; run npm install before installing the skill`);
+    }
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.cpSync(source, target, { recursive: true });
+  }
 }
 
 function install({ destination, force }) {
@@ -97,6 +114,7 @@ function install({ destination, force }) {
   } else {
     fs.cpSync(SOURCE_ROOT, destination, { recursive: true, filter });
   }
+  copyRuntimeDependencies(destination);
   const installedSkill = path.join(destination, 'SKILL.md');
   if (!fs.existsSync(installedSkill)) fail('copy finished but SKILL.md is missing from the destination');
   return destination;

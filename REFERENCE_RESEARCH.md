@@ -195,7 +195,7 @@ Sources:
 | Optional portability fields | `license: MIT`, a bounded `compatibility`, and a `metadata` map with author/version/status. |
 | Progressive disclosure | `SKILL.md` holds the core workflow and fixed tables; detailed anchors, modes, continuity, calibration, and templates are in `references/`. |
 | Explicit resource routing | A "Load references only when needed" table gives a condition for each reference. |
-| No hidden dependencies | Scripts import only Node built-ins; they are optional. Review instructions do not assume a tool that may be absent. |
+| Minimal, explicit dependencies | Scoring, history, calibration, validation, and installer scripts use Node built-ins. The optional quotation checker declares pinned `micromark` (Markdown structure/code/HTML-flow boundaries) and `parse5` (HTML-flow tokenization and source offsets) dependencies explicitly; the installer bundles the production dependency closure into installed copies. Review instructions do not assume a tool that may be absent. |
 | Evaluation | `evals/evals.json` plus synthetic fixtures and four live protocols; mechanical tests use Node's built-in runner. |
 | No vendor lock-in | Core review uses only Markdown and user-supplied text; no network or API calls; no client-specific tool names. |
 

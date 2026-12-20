@@ -49,6 +49,7 @@ export const REQUIRED_FILES = [
   'scripts/score.mjs',
   'scripts/calibration.mjs',
   'scripts/history.mjs',
+  'scripts/verify-quotes.mjs',
   'scripts/install-skill.mjs',
   'scripts/validate-skill.mjs',
 ];
@@ -172,8 +173,8 @@ export function validateSkill(root = PACKAGE_ROOT) {
       if (!top.compatibility) error('SKILL.md frontmatter should declare compatibility');
       if ((top.compatibility ?? '').length > 500) error('compatibility must be at most 500 characters');
       if (!/^metadata:\s*$/m.test(yaml)) warn('SKILL.md frontmatter has no metadata block');
-      if (!/^\s+version:\s*["']?0\.1\.2["']?\s*$/m.test(yaml)) {
-        warn('SKILL.md metadata.version is not 0.1.2');
+      if (!/^\s+version:\s*["']?0\.2\.0["']?\s*$/m.test(yaml)) {
+        warn('SKILL.md metadata.version is not 0.2.0');
       }
 
       const tokenEstimate = estimateTokens(body);
@@ -238,14 +239,13 @@ export function validateSkill(root = PACKAGE_ROOT) {
     }
   }
 
+  const declaredDependencies = new Set();
   const packageFile = path.join(resolvedRoot, 'package.json');
   if (fs.existsSync(packageFile)) {
     try {
       const packageJson = JSON.parse(read(packageFile));
-      const dependencies = Object.keys(packageJson.dependencies ?? {});
-      const devDependencies = Object.keys(packageJson.devDependencies ?? {});
-      if (dependencies.length > 0 || devDependencies.length > 0) {
-        warn('package.json declares dependencies; the core review skill is designed to work without them');
+      for (const dependency of Object.keys(packageJson.dependencies ?? {})) {
+        declaredDependencies.add(dependency);
       }
     } catch {
       // Already reported by the JSON check.
@@ -260,8 +260,12 @@ export function validateSkill(root = PACKAGE_ROOT) {
       ...[...content.matchAll(/\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g)].map((match) => match[1]),
     ];
     for (const specifier of specifiers) {
-      if (!specifier.startsWith('node:') && !specifier.startsWith('.')) {
-        error(`${path.relative(resolvedRoot, file)} imports a non-built-in dependency: ${specifier}`);
+      if (specifier.startsWith('node:') || specifier.startsWith('.')) continue;
+      const packageName = specifier.startsWith('@')
+        ? specifier.split('/').slice(0, 2).join('/')
+        : specifier.split('/')[0];
+      if (!declaredDependencies.has(packageName)) {
+        error(`${path.relative(resolvedRoot, file)} imports an undeclared dependency: ${specifier}`);
       }
     }
   }
