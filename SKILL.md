@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the submitted text and any canon the user wants checked. No network access or external services. Optional history and calibration tools require Node.js 20.19+ and local files; not needed for a review.
 metadata:
   author: NovelCritic contributors
-  version: "0.2.0"
+  version: "0.2.1"
   status: minor-release
 ---
 
@@ -14,6 +14,13 @@ metadata:
 NovelCritic is an evidence-based reviewer for fiction. It helps an author understand how a submitted chapter performs against a fixed, documented standard. It is not a judge of literary value, a ghostwriter, a line editor, or a generator of plot, characters, or prose.
 
 The core commitment is **traceable, repeatable review**: the same six weighted dimensions, quoted evidence, a total computed from the six scores, and a clear separation between what the text does and what the reviewer personally prefers.
+
+## Check before reporting
+
+- Read the continuity reference for conflicts. Cite both passages. Compare entity, part, attribute, scope, time and scene. Explain mutual exclusion. Cuts permit omissions, not violations of continuing constraints. Keep uncertainty through recommendations.
+- Identify voice and function first. Separate errors, comprehension barriers, optional polish and effective style. Preserve purposeful speech, inner monologue, inversion, repetition and fragments absent demonstrated harm. Check wrong, missing and doubled characters and consequential ambiguity in every voice.
+- Hybrid perspectives do not corroborate each other. Report shared causes once, never double-count harm or upgrade uncertainty.
+- Separate chapter purpose, reading momentum and new suspense. Assess pull without prescribing another incident.
 
 ## Operating boundaries
 

@@ -2009,15 +2009,28 @@ test('installer produces a self-contained skill copy without dev memory or bench
   assert.match(installed.stdout, /Installed NovelCritic to /);
 
   const installedSkill = fs.readFileSync(path.join(destination, 'SKILL.md'), 'utf8');
-assert.match(installedSkill, /^\s+version:\s*["']?0\.2\.0["']?\s*$/m);
+assert.match(installedSkill, /^\s+version:\s*["']?0\.2\.1["']?\s*$/m);
   assert.equal(fs.existsSync(path.join(destination, 'AGENTS.md')), false);
   assert.equal(fs.existsSync(path.join(destination, '.dsh')), false);
   assert.equal(fs.existsSync(path.join(destination, 'tests', 'results', 'FINAL-TEST-REPORT.md')), false);
   assert.equal(fs.existsSync(path.join(destination, 'tests', 'results', 'README.md')), true);
+  const privateFiles = ['.env', 'private.pem', 'AGENTS.local.md', 'novelcritic-reviews/a.md',
+    '_recall-precheck/input.txt', 'references/extra.md', 'tests/results/local.sqlite'];
+  for (const rel of privateFiles) {
+    fs.mkdirSync(path.dirname(path.join(destination, rel)), { recursive: true });
+    fs.writeFileSync(path.join(destination, rel), 'synthetic canary');
+  }
+  const clean = path.join(directory, 'clean', 'novelcritic');
+  const copied = spawnSync(process.execPath, [path.join(destination, 'scripts/install-skill.mjs'),
+    '--dest', clean], { encoding: 'utf8' });
+  assert.equal(copied.status, 0, copied.stderr);
+  for (const rel of privateFiles) assert.equal(fs.existsSync(path.join(clean, rel)), false);
+  for (const rel of ['package-lock.json'])
+    assert.ok(fs.existsSync(path.join(clean, rel)));
   const report = validateSkill(destination);
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.warnings, []);
-assert.equal(report.stats.version, '0.2.0');
+assert.equal(report.stats.version, '0.2.1');
   assert.equal(fs.existsSync(path.join(destination, 'node_modules', 'micromark', 'package.json')), true);
   assert.equal(fs.existsSync(path.join(destination, 'node_modules', 'parse5', 'package.json')), true);
   assert.equal(fs.existsSync(path.join(destination, 'node_modules', 'entities', 'package.json')), true);
@@ -2039,7 +2052,7 @@ test('skill package passes structural validation', () => {
   const report = validateSkill(PACKAGE_ROOT);
   assert.deepEqual(report.errors, []);
   assert.equal(report.ok, true);
-assert.equal(report.stats.version, '0.2.0');
+assert.equal(report.stats.version, '0.2.1');
   assert.equal(JSON.parse(readPackageFile('package.json')).version, report.stats.version);
   assert.equal(JSON.parse(readPackageFile('rubric.json')).version, report.stats.version);
   assert.equal(JSON.parse(readPackageFile('rubric.json')).scoring_method, 'six-dimension-100-v1');

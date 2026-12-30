@@ -1,6 +1,6 @@
 {
   "name": "novelcritic-skill",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Evidence-based fiction review skill with fixed scoring, calibration and history tools.",
   "private": true,
   "type": "module",

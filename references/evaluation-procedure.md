@@ -109,7 +109,11 @@ Test:
 
 Do not require a hook at the end of every chapter, a scene break at fixed intervals, or "every paragraph must advance the main plot." A chapter can work through atmosphere, relationship, or thematic rest. Ask instead whether the chosen pacing serves the chapter's task.
 
+Assess three questions separately. What does the ending complete? What still motivates reading? Is there a fresh event? A recognition, emotional resolution or image can sustain interest. Explain weak pull by its effect, not by the absence of an incident.
+
 ### 4.4 Language and Expression
+
+Read the surrounding turns and identify narration, dialogue or inner speech, allowing for an uncertain boundary. Ask what the phrasing achieves. Check deliberate pauses, dialect, inversion and self-correction against that function. Independently scan for demonstrable omissions, repeated characters and wrong words. If a referent matters, name the competing readings and what changes; do not choose one without evidence. Reviewer uncertainty alone does not establish ambiguity.
 
 Test:
 

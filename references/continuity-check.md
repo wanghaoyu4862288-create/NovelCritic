@@ -88,6 +88,8 @@ For each pair:
 4. Is the missing explanation a gap in the supplied material or in the story?
 5. Is ambiguity intentional? What cues support that?
 
+For each proposed conflict, pair the two source locations and short exact passages. Compare the referent, part versus whole, spatial relation, attribute, quantifier (some, most, all, only), time and scene. Test whether both statements can be true. Across a cut, check elapsed time and constraints that persist. Do not require every intermediate action or assume a cut explains an impossibility. When the comparison fails or sources are missing, keep the uncertainty visible in the summary, priority list and recommendation. An optional verification request is not a confirmed repair.
+
 Normalize before declaring a contradiction:
 
 - aliases and pronouns against the character list;

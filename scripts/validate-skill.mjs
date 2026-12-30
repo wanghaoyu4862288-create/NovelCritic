@@ -18,6 +18,7 @@ export const REQUIRED_FILES = [
   'REFERENCE_RESEARCH.md',
   'rubric.json',
   'package.json',
+  'package-lock.json',
   'references/scoring-rubric.md',
   'references/evaluation-procedure.md',
   'references/calibration.md',
@@ -173,8 +174,8 @@ export function validateSkill(root = PACKAGE_ROOT) {
       if (!top.compatibility) error('SKILL.md frontmatter should declare compatibility');
       if ((top.compatibility ?? '').length > 500) error('compatibility must be at most 500 characters');
       if (!/^metadata:\s*$/m.test(yaml)) warn('SKILL.md frontmatter has no metadata block');
-      if (!/^\s+version:\s*["']?0\.2\.0["']?\s*$/m.test(yaml)) {
-        warn('SKILL.md metadata.version is not 0.2.0');
+      if (!/^\s+version:\s*["']?0\.2\.1["']?\s*$/m.test(yaml)) {
+        warn('SKILL.md metadata.version is not 0.2.1');
       }
 
       const tokenEstimate = estimateTokens(body);

@@ -6,6 +6,9 @@ Both modes report the same score for the same text and evidence. **Standard** is
 
 ## Rules that apply to every report
 
+- Describe a shared finding once and cross-reference it. A second perspective adds experience, not corroboration. Carry the original confidence into sections 7 and 8. Do not turn a verification request into a required correction or deduct twice for the same effect. Language observations may be errors, comprehension problems, optional polish or style worth keeping. Leave a defect slot empty when appropriate.
+- Before delivery, trace each action in sections 5, 7 and 8 to its evidence. For suspected errors (including inconsistent terms), retain the qualifier in every occurrence and request verification only. Split them from confirmed fixes. Only prescribe a change if the evidence rules out plausible alternatives.
+
 - For a fully scored review, show the six dimension scores, maxima, and bands. Show the arithmetic: `17 + 17 + 13 + 16 + 12 + 8 = 83`.
 - Use short, exact quotations. Every quoted string must be a contiguous verbatim substring of the supplied text; paraphrases must not appear inside quotation marks. Before delivery, verify each quotation against the source, including pronouns, function words, numbers, and punctuation; when local scripts are available, `scripts/verify-quotes.mjs --source <file> --report <draft>` performs this textual check (it does not judge semantic support). If a quotation cannot be verified, replace it with an exact quotation or rewrite it as an unquoted paraphrase. A precise reference can replace a quotation when the point is about a pattern; quote at least one representative instance. Never reconstruct a quotation from memory. Use emphasis, not quotation marks, for reviewer coinages or section labels that are not source text.
 - A strength or issue must carry its evidence in the same item. Do not create a separate "quotes" appendix that the reader has to match back.

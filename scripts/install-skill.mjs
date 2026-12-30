@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SOURCE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EXCLUDED_SEGMENTS = new Set(['.git', 'node_modules', '.github', '.dsh']);
+import { REQUIRED_FILES } from './validate-skill.mjs';
 
 function fail(message) {
   throw new Error(message);
@@ -23,7 +23,7 @@ function usage() {
     'For DSH project scope, use: --dest .dsh/skills/novelcritic',
     'For another Agent Skills-compatible client, pass that client\'s skills directory.',
     '',
-    'The directory is copied whole except .git, .dsh, .github, AGENTS.md and tests/results;',
+    'Only files in the validated skill manifest are installed;',
     'production dependencies from package-lock.json are copied into the installed node_modules.',
   ].join('\n');
 }
@@ -68,7 +68,10 @@ function copyRuntimeDependencies(destination) {
       fail(`runtime dependency is not installed: ${relative}; run npm install before installing the skill`);
     }
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.cpSync(source, target, { recursive: true });
+    fs.cpSync(source, target, { recursive: true, filter: (entry) => {
+      if (fs.lstatSync(entry).isSymbolicLink()) fail('linked dependency entry');
+      return !/^(?:\.env(?:\..*)?|.*\.(?:pem|sqlite|db|key))$/i.test(path.basename(entry));
+    } });
   }
 }
 
@@ -89,30 +92,17 @@ function install({ destination, force }) {
     fs.rmSync(destination, { recursive: true, force: true });
   }
   fs.mkdirSync(path.dirname(destination), { recursive: true });
-  const filter = (source) => {
-    if (source === destination || source.startsWith(`${destination}${path.sep}`)) return false;
-    const relative = path.relative(SOURCE_ROOT, source).replaceAll('\\', '/');
-    if (relative === '') return true;
-    if (relative === 'AGENTS.md') return false;
-    if (relative === 'tests/results') return true;
-    if (relative.startsWith('tests/results/')) return relative === 'tests/results/README.md';
-    const segments = relative.split('/');
-    if (segments.some((segment) => EXCLUDED_SEGMENTS.has(segment))) return false;
-    return true;
-  };
-  if (isInside(SOURCE_ROOT, destination)) {
-    // fs.cpSync refuses to copy a directory into its own subtree. Stage outside
-    // the package, then copy the staged package to the project-scoped location.
-    const stagingRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'novelcritic-install-'));
-    try {
-      const stagedPackage = path.join(stagingRoot, 'novelcritic');
-      fs.cpSync(SOURCE_ROOT, stagedPackage, { recursive: true, filter });
-      fs.cpSync(stagedPackage, destination, { recursive: true });
-    } finally {
-      fs.rmSync(stagingRoot, { recursive: true, force: true });
+  // Never enumerate the checkout. It can contain live reviews and local secrets.
+  for (const relative of REQUIRED_FILES) {
+    let source = SOURCE_ROOT;
+    for (const segment of relative.split('/')) {
+      source = path.join(source, segment);
+      if (fs.lstatSync(source).isSymbolicLink()) fail('linked release entry: ' + relative);
     }
-  } else {
-    fs.cpSync(SOURCE_ROOT, destination, { recursive: true, filter });
+    if (!fs.statSync(source).isFile()) fail('invalid release file: ' + relative);
+    const target = path.join(destination, relative);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(source, target, fs.constants.COPYFILE_EXCL);
   }
   copyRuntimeDependencies(destination);
   const installedSkill = path.join(destination, 'SKILL.md');

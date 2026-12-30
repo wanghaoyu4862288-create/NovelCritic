@@ -4,7 +4,9 @@
 
 > NovelCritic provides structured, traceable, repeatable evaluation to help authors understand how a work performs. It does not decide what a work is worth, and AI cannot objectively judge literary value.
 
-**Status:** v0.2.0, optional quotation-verification feature release. It adds an offline checker for verbatim report quotations, with explicit pinned Markdown/HTML parsing dependencies and new `verified` / `no_quotes_found` / `incomplete` / `failed` reporting, while keeping quotation checking optional. The review workflow itself remains portable Markdown and needs no network, server, or vendor API. The six dimension weights, scoring anchors, grade bands, total formula, `scoring_method`, and existing review modes are unchanged from v0.1.0. It is verified in DeepSeek Harness (DSH) 0.3.0-rc.2 and conforms to the Agent Skills `SKILL.md` format. The v0.1.0 benchmark baseline and its limitations remain recorded in [`tests/results/FINAL-TEST-REPORT.md`](tests/results/FINAL-TEST-REPORT.md); that baseline predates the v0.1.2 patch and v0.2.0 checker and was not re-run. No live scoring benchmark has been run for v0.2.0.
+**Status:** v0.2.1. Review voice and context before flagging language. Compare both sources before alleging a contradiction. Hybrid views share one evidence base. An ending can sustain interest through an image or a resolution. Check uncertain findings against the detailed analysis before editing.
+
+**版本说明**　先辨语境与表达功能，保留有效的口语、复沓和断句，继续检查错漏字。连续性判断核对两侧证据。混合视角共享证据，章末分别评价任务完成、续读动力和新悬念。摘要可能省略限定语，请结合详评核实。小样本没有证明整体准确率提升。六维计分方式不变。
 
 ## What it is
 
@@ -100,7 +102,7 @@ node scripts/install-skill.mjs --dest .dsh/skills/novelcritic
 node scripts/install-skill.mjs --dest "<client-skills-dir>/novelcritic"
 ```
 
-Use `--force` to replace an existing installed copy. The installed directory must be named `novelcritic`. The install script copies the package contents but excludes `.git`, `.dsh`, `node_modules`, `.github`, `AGENTS.md`, and `tests/results` (apart from `tests/results/README.md`).
+Use `--force` to replace an existing installed copy. The installed directory must be named `novelcritic`. The installer uses a release file manifest and copies the locked runtime dependencies.
 
 Manual installation is equivalent: copy the package contents into `<skills-dir>/novelcritic/` so that `<skills-dir>/novelcritic/SKILL.md` exists. If your client already has the skill loaded, load it again or start a new session.
 

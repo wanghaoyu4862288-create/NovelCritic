@@ -2,6 +2,12 @@
 
 All notable changes to NovelCritic are documented here. The format follows the spirit of Keep a Changelog; versions use semantic-ish numbering while the project is pre-1.0.
 
+## [0.2.1] - 2026-12-30
+
+- Evaluate voice and context while checking genuine errors. Require paired evidence for conflicts and retain uncertainty in recommendations.
+- Avoid treating hybrid views as independent support or counting one effect twice. Separate closure and reading momentum from new suspense. Scoring remains unchanged.
+- Limit installation to listed files and runtime dependencies. Summaries may still lose qualifications. Small comparisons do not establish overall superiority.
+
 ## [0.2.0] - 2026-12-20
 
 ### Added
